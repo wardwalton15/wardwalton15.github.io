@@ -1,6 +1,6 @@
 const projectsGrid = document.getElementById('projects-grid');
 
-fetch('data/projects.json?v=20261111')
+fetch('data/projects.json?v=20261115')
   .then(response => {
     if (!response.ok) throw new Error(`Project data returned ${response.status}`);
     return response.json();
@@ -28,7 +28,7 @@ function renderProjects(projects) {
   if (!projectsGrid) return;
 
   projectsGrid.innerHTML = projects.map(project => {
-    const externalIcon = project.type === 'external'
+    const externalIcon = project.type === 'external' && !project.links
       ? '<i class="fas fa-external-link-alt" aria-hidden="true"></i>'
       : '';
     const featuredBadge = project.featured
@@ -44,11 +44,22 @@ function renderProjects(projects) {
       ? `<time class="card-date" datetime="${project.date}">${formatDate(project.date)}</time>`
       : `<span class="card-date">${project.status || 'Ongoing'}</span>`;
 
-    return `
-      <a href="${project.link}"
+    const hasLinks = Array.isArray(project.links) && project.links.length > 0;
+    const cardLinks = hasLinks
+      ? `<div class="card-links">${project.links.map(link =>
+          `<a href="${link.href}" target="_blank" rel="noopener">${link.label} ↗</a>`
+        ).join('')}</div>`
+      : '';
+    const openTag = hasLinks
+      ? `<article class="card ${project.featured ? 'featured' : ''}">`
+      : `<a href="${project.link}"
          class="card ${project.featured ? 'featured' : ''}"
          ${externalAttributes}
-         aria-label="${project.title}${project.type === 'external' ? ' (opens in a new tab)' : ''}">
+         aria-label="${project.title}${project.type === 'external' ? ' (opens in a new tab)' : ''}">`;
+    const closeTag = hasLinks ? '</article>' : '</a>';
+
+    return `
+      ${openTag}
         ${projectArt}
         <div class="card-body">
           <div class="card-header">
@@ -57,6 +68,7 @@ function renderProjects(projects) {
           </div>
           <h2>${project.title} ${externalIcon}</h2>
           <p>${project.description}</p>
+          ${cardLinks}
           <div class="card-meta">
             <div class="card-tags">
               ${project.tags.slice(0, 3).map(tag => `<span class="tag">${tag}</span>`).join('')}
@@ -65,7 +77,7 @@ function renderProjects(projects) {
             <div class="tech-stack">${project.tools.join(' • ')}</div>
           </div>
         </div>
-      </a>
+      ${closeTag}
     `;
   }).join('');
 }

@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261111b">
+  <link rel="stylesheet" href="style.css?v=20261115">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -137,12 +137,15 @@
           <a href="projects.html" class="text-link">All projects →</a>
         </div>
         <div class="selected-work-grid">
-          <a href="project1.html" class="work-preview">
+          <div class="work-preview work-preview--multi">
             <span class="work-preview-kicker">Machine Learning</span>
             <h2>NBA MVP Predictor</h2>
             <p>A production-oriented gradient boosting pipeline built from 40+ seasons of player and voting data, now with a live dashboard.</p>
-            <span class="work-preview-cta">Case study &amp; live dashboard →</span>
-          </a>
+            <div class="work-preview-links">
+              <a href="https://wardwalton.substack.com/p/most-valuable-predictor" target="_blank" rel="noopener" class="work-preview-cta">Write-up ↗</a>
+              <a href="https://nba-mvp-prediction.streamlit.app/" target="_blank" rel="noopener" class="work-preview-cta">Live dashboard ↗</a>
+            </div>
+          </div>
           <a href="book-map.html" class="work-preview">
             <span class="work-preview-kicker">Data Visualization</span>
             <h2>Reading My Way Around the World</h2>
