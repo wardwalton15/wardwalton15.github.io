@@ -1,6 +1,6 @@
 const projectsGrid = document.getElementById('projects-grid');
 
-fetch('data/projects.json?v=20261115')
+fetch('data/projects.json?v=20261202b')
   .then(response => {
     if (!response.ok) throw new Error(`Project data returned ${response.status}`);
     return response.json();
@@ -45,8 +45,12 @@ function renderProjects(projects) {
       : `<span class="card-date">${project.status || 'Ongoing'}</span>`;
 
     const hasLinks = Array.isArray(project.links) && project.links.length > 0;
+    // Multi-link cards also surface the repo from the optional `source` field.
+    const links = hasLinks && project.source
+      ? [...project.links, { label: 'Source code', href: project.source }]
+      : project.links;
     const cardLinks = hasLinks
-      ? `<div class="card-links">${project.links.map(link =>
+      ? `<div class="card-links">${links.map(link =>
           `<a href="${link.href}" target="_blank" rel="noopener">${link.label} ↗</a>`
         ).join('')}</div>`
       : '';
@@ -83,6 +87,8 @@ function renderProjects(projects) {
 }
 
 function formatDate(dateString) {
+  // Dates may be a full YYYY-MM-DD or just a year.
+  if (/^\d{4}$/.test(dateString)) return dateString;
   const [year, month, day] = dateString.split('-').map(Number);
   const date = new Date(Date.UTC(year, month - 1, day));
   return date.toLocaleDateString('en-US', {

@@ -1,0 +1,51 @@
+name: Sync Substack posts
+
+on:
+  schedule:
+    - cron: "17 12 * * *"   # daily, ~7–8am Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-substack
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add new posts to data/writing.json
+        id: sync
+        run: python3 .github/scripts/sync_substack.py
+
+      - name: Commit and push changes
+        id: commit
+        run: |
+          if git diff --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add data/writing.json sitemap.xml .github/substack-sync.json
+          if [ "${{ steps.sync.outputs.added }}" -gt 0 ]; then
+            git commit -m "Sync ${{ steps.sync.outputs.added }} new Substack post(s)"
+          else
+            git commit -m "Update Substack sync state"
+          fi
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN don't always trigger a Pages rebuild,
+      # so ask for one explicitly when new posts were added.
+      - name: Request GitHub Pages rebuild
+        if: steps.commit.outputs.pushed == 'true' && steps.sync.outputs.added > 0
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

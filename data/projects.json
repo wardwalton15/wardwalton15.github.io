@@ -15,7 +15,7 @@
   {
     "title": "NBA MVP Predictor",
     "description": "A machine learning approach to predict the NBA's most prestigious individual award using gradient boosting and 40+ seasons of data, with a live Streamlit dashboard.",
-    "thumb": "images/project1-thumb.jpg",
+    "thumb": "images/project1-thumb.webp",
     "link": "https://wardwalton.substack.com/p/most-valuable-predictor",
     "type": "external",
     "links": [
@@ -56,11 +56,10 @@
     "description": "Opponent-adjusted offensive and defensive efficiency ratings for NCAA Division I men's lacrosse.",
     "link": "https://laxratings.vercel.app/",
     "type": "external",
-    "date": null,
-    "status": "Live",
+    "date": "2026",
     "tags": ["Sports Analytics", "Lacrosse", "Ratings"],
     "category": "Sports Analytics",
     "featured": false,
-    "tools": ["Efficiency Ratings", "Opponent Adjustment"]
+    "tools": ["Python", "Playwright"]
   }
 ]

@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll) build settings.
+# Source files and working data that shouldn't be served on the public site.
+exclude:
+  - README.md
+  - book_map.py
+  - "ward_country_sheet - Sheet1.csv"
+  - wardwalton15.github.io.code-workspace
