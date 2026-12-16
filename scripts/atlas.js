@@ -6,7 +6,8 @@ const normalize = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 async function buildAtlas() {
   const [books, svg] = await Promise.all(['data/books.json', 'data/world.svg'].map(async url => {
-    const response = await fetch(url);
+    const version = document.currentScript.dataset.version;
+    const response = await fetch(url + "?v=" + version);
     if (!response.ok) throw Error(url);
     return url.endsWith('json') ? response.json() : response.text();
   }));

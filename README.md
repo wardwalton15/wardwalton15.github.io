@@ -34,7 +34,7 @@ The homepage "Selected Work" section is hand-written in `index.html`.
 
 ## Reading map
 
-Edit the country column in `ward_country_sheet - Sheet1.csv`, run `python3 book_map.py`, and commit both the CSV and `data/books.json`. Use the country names in `data/world.svg`. The SVG uses the previous [Folium world boundaries](https://github.com/python-visualization/folium/blob/main/examples/data/world-countries.json) projected with Equal Earth, plus a dot for Singapore. Small countries absent from the geometry need a new shape or marker.
+Edit the country column in `ward_country_sheet - Sheet1.csv`, run `python3 book_map.py`, and commit the CSV, `data/books.json`, and `book-map.html`. Use the country names in `data/world.svg`. The SVG uses the previous [Folium world boundaries](https://github.com/python-visualization/folium/blob/main/examples/data/world-countries.json) projected with Equal Earth, plus a dot for Singapore. Small countries absent from the geometry need a new shape or marker.
 
 ### Country audit
 

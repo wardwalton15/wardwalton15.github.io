@@ -1,5 +1,6 @@
 """Build the reading map data from the manually maintained CSV."""
 import csv
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -19,6 +20,10 @@ def main():
         if country and country not in shapes:
             raise SystemExit(f"Missing country shape for {country}")
     OUTPUT.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
+    # Keep both map assets on the same cache version.
+    version = hashlib.sha256(OUTPUT.read_bytes() + (ROOT / "data/world.svg").read_bytes()).hexdigest()[:12]
+    page = ROOT / "book-map.html"
+    page.write_text(re.sub(r'data-version="[^"]+"', f'data-version="{version}"', page.read_text()))
     print(len(rows), "books,", sum(not row[2] for row in rows), "without a country")
 
 
