@@ -1,7 +1,7 @@
 [
   {
     "title": "Reading My Way Around the World",
-    "description": "A geographical visualization of the books I've read, mapped to their authors' countries around the world using Python and Folium.",
+    "description": "A geographical visualization of the books I've read, mapped to their authors' countries around the world.",
     "thumb": "images/book-map-thumb.jpg",
     "link": "book-map.html",
     "type": "internal",
@@ -9,8 +9,8 @@
     "tags": ["Data Visualization", "Python", "Reading", "Geography"],
     "category": "Data Visualization",
     "featured": false,
-    "tools": ["Python", "Folium", "Leaflet"],
-    "source": "https://github.com/wardwalton15/book-map"
+    "tools": ["Python", "SVG", "JavaScript"],
+    "source": "https://github.com/wardwalton15/wardwalton15.github.io/blob/main/book_map.py"
   },
   {
     "title": "NBA MVP Predictor",

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reading My Way Around the World – Ward Walton</title>
-  <meta name="description" content="An interactive data visualization mapping the books Ward Walton has read to their authors’ countries using Python, Folium, and Leaflet." />
+  <meta name="description" content="An interactive data visualization mapping the books Ward Walton has read to their authors’ countries." />
   <meta name="author" content="Ward Walton" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://wardwalton15.github.io/book-map.html" />
@@ -27,6 +27,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,400&amp;family=Libre+Baskerville:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="style.css?v=20261202">
+  <link rel="stylesheet" href="scripts/atlas.css">
+  <script defer src="scripts/atlas.js"></script>
 </head>
 <body>
   <header>
@@ -57,52 +59,37 @@
     </div>
   </header>
 
-  <div class="container">
+  <div class="container atlas">
     <main class="article-page">
       <div class="breadcrumb fade-in">
         <a href="projects.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Projects</a>
       </div>
 
-      <div class="article-header fade-in fade-in--delay-1">
-        <div class="article-meta">
-          <span>Data Visualization</span><span class="separator">·</span><span>Jan 2026</span>
+      <h1 class="page-title">Reading My Way <em>Around the World</em></h1>
+      <p class="intro">Where are the authors on my shelves from? Choose a country to see what I’ve read.</p>
+      <section id="atlas" aria-label="Reading map">
+        <div class="band"><span id="totals" role="status">Loading books…</span>
+          <a href="https://www.goodreads.com/user/show/94527490-ward">My Goodreads ↗</a>
         </div>
-        <h1 class="page-title">Reading My Way Around the World</h1>
-        <p class="article-subtitle">A geographical view of my reading life—mapping books to their authors’ countries and revealing where my shelves are rich, sparse, and still waiting to be explored.</p>
-        <div class="pill-list" style="margin-top: var(--sp-md);">
-          <span class="pill">Python</span>
-          <span class="pill">Folium</span>
-          <span class="pill">Leaflet</span>
-          <span class="pill">Reading</span>
+        <div id="chart"></div>
+        <div class="band">
+          <span id="hover">Books by author country</span>
+          <div id="legend"></div>
         </div>
-      </div>
-
-      <hr class="rule">
-
-      <div class="project-summary fade-in fade-in--delay-2">
-        <div>
-          <span class="label">The Project</span>
-          <p>I wanted a more revealing way to understand what I read than a yearly total. This map groups books by the country associated with each author, turning a personal reading log into a global view of attention and discovery.</p>
-        </div>
-        <div>
-          <span class="label">How It Works</span>
-          <div class="stat-row"><span class="stat-key">Data</span><span class="stat-value">Personal reading log</span></div>
-          <div class="stat-row"><span class="stat-key">Built With</span><span class="stat-value">Python · Folium</span></div>
-          <div class="stat-row"><span class="stat-key">Interaction</span><span class="stat-value">Leaflet layers &amp; tooltips</span></div>
-        </div>
-      </div>
-
-      <div class="map-frame-wrap fade-in fade-in--delay-2">
-        <iframe class="map-frame" src="ward_book_map.html" title="Interactive world map of books read by author country" loading="lazy"></iframe>
-      </div>
-
-      <p class="article-subtitle">Use the controls to zoom and switch layers. Hover or tap countries to explore the distribution. <a href="ward_book_map.html" target="_blank" rel="noopener">Open the full-screen map ↗</a></p>
+      </section>
+      <section class="shelf" aria-label="Reading list">
+        <select id="country" aria-label="Filter by country"></select>
+        <input type="search" id="search" placeholder="Search title or author" aria-label="Search title or author">
+        <span id="count" aria-live="polite"></span>
+      </section>
+      <ol id="books"></ol>
+      <button id="more" hidden>Show more books</button>
 
       <footer class="article-footer">
         <hr class="rule">
         <div class="article-navigation">
           <a href="projects.html" class="btn-secondary"><i class="fas fa-arrow-left" aria-hidden="true"></i> All Projects</a>
-          <a href="https://github.com/wardwalton15/book-map" target="_blank" rel="noopener" class="btn-secondary"><i class="fab fa-github" aria-hidden="true"></i> View source</a>
+          <a href="https://github.com/wardwalton15/wardwalton15.github.io/blob/main/book_map.py" target="_blank" rel="noopener" class="btn-secondary"><i class="fab fa-github" aria-hidden="true"></i> View source</a>
         </div>
       </footer>
     </main>
